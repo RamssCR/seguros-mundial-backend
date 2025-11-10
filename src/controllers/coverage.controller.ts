@@ -43,6 +43,7 @@ export const checkCoverage: RequestHandler = async (req, res, next) => {
     const checkResult = checkCoverageResponse.parse(result)
     res.json({
       certification: checkResult.NUMERO_CERTIFICADO,
+      imei_serial: checkResult.IMEI_SERIAL_ARTICULO,
       coverage: checkResult.COBERTURAS.filter(
         (coverage) =>
           coverage.FECHA_INI_VIGENCIA === checkResult.FECHA_AFILIACION,
